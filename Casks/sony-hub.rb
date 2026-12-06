@@ -1,6 +1,6 @@
 cask "sony-hub" do
-  version "1.2.1"
-  sha256 "9734172a3acf45a41c89e54866169d82c1631631ec28038e05c7a8bc874ffdd6"
+  version "1.2.2"
+  sha256 "c9d89b363934573e9c700ccd796aa57e181fc6aefe9e2293a730bf265a0a002d"
 
   url "https://github.com/gst537/SonyHub/releases/download/v#{version}/Sony-Hub-v#{version}-macOS-Universal.dmg"
   name "Sony Hub"
