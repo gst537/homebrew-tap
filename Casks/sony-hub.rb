@@ -12,15 +12,14 @@ cask "sony-hub" do
     strategy :github_latest
   end
 
-  depends_on macos: ">= :monterey"
+  depends_on macos: :monterey
 
   app "Sony Hub.app"
 
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-cr", "#{appdir}/Sony Hub.app"],
-                   sudo: false
-  end
+  caveats <<~EOS
+    Sony Hub is ad-hoc signed without an Apple Developer ID certificate.
+    Install with `--no-quarantine` or click Open Anyway in System Settings → Privacy & Security.
+  EOS
 
   zap trash: [
     "~/Library/Preferences/com.tarun.xm6hub.plist",
